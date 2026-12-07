@@ -1,0 +1,11 @@
+{
+  "appId": "com.myassistant.app",
+  "appName": "مساعدي",
+  "webDir": "www",
+  "backgroundColor": "#EDF0F5",
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "SystemBars": { "insetsHandling": "native" },
+    "LocalNotifications": { "iconColor": "#1479C9" }
+  }
+}

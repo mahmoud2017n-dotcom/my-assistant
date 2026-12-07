@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#EDF0F5">
+<title>مساعدي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main>
+    <!-- Chat -->
+    <section id="v-chat" class="view on">
+      <div class="stage" id="stage">
+        <div class="stage-top">
+          <button class="round pv" id="prevP" aria-label="prev"><i data-i="chev"></i></button>
+          <div class="who"><div class="pname k" id="pname"></div><div class="pstate" id="pstate"></div></div>
+          <button class="round nx" id="nextP" aria-label="next"><i data-i="chev"></i></button>
+        </div>
+        <div class="figure" id="figure"></div>
+        <div class="net" id="net" hidden><i data-i="wifioff"></i><span id="netTxt"></span></div>
+      </div>
+      <div class="sheet">
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <input id="txt" type="text" enterkeyhint="send" data-tp="ph">
+          <button type="submit" class="send" id="sendBtn" aria-label="send"><i data-i="send"></i></button>
+          <button type="button" class="mic" id="mic" aria-label="mic"><i data-i="mic"></i></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Notes -->
+    <section id="v-notes" class="view">
+      <header class="vh"><h1 class="k" data-t="notes"></h1></header>
+      <div class="addbar">
+        <input id="noteTxt" type="text" data-tp="notePh" enterkeyhint="done">
+        <button class="round soft" id="noteMic" aria-label="mic"><i data-i="mic"></i></button>
+        <button class="round fill" id="noteAdd" aria-label="add"><i data-i="plus"></i></button>
+      </div>
+      <div class="scroll" id="noteList"></div>
+    </section>
+
+    <!-- Reminders -->
+    <section id="v-rem" class="view">
+      <header class="vh"><h1 class="k" data-t="rem"></h1></header>
+      <div class="addbar col">
+        <input id="remTxt" type="text" data-tp="remPh">
+        <div class="line">
+          <input id="remAt" type="datetime-local">
+          <button class="btn" id="remAdd" data-t="remAdd"></button>
+        </div>
+      </div>
+      <div class="scroll" id="remList"></div>
+    </section>
+
+    <!-- Characters -->
+    <section id="v-chars" class="view">
+      <header class="vh"><h1 class="k" data-t="chars"></h1></header>
+      <div class="scroll">
+        <div class="tiles" id="tiles"></div>
+        <div id="editor"></div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="v-set" class="view">
+      <header class="vh"><h1 class="k" data-t="set"></h1></header>
+      <div class="scroll" id="settings">
+        <div class="fr">
+          <label for="sLang" data-t="lang"></label>
+          <select id="sLang"></select>
+        </div>
+        <div class="fr">
+          <label for="sSpeak" data-t="speakMode"></label>
+          <select id="sSpeak"></select>
+        </div>
+
+        <details class="grp" open>
+          <summary><span class="k" data-t="gAI"></span><i data-i="chev"></i></summary>
+          <p class="note" data-t="aiNote"></p>
+          <div class="fr col"><label data-t="keyClaude"></label><input id="kClaude" type="password" dir="ltr" autocomplete="off" placeholder="sk-ant-…"><input id="mClaude" type="text" dir="ltr" aria-label="model"></div>
+          <div class="fr col"><label data-t="keyGemini"></label><input id="kGemini" type="password" dir="ltr" autocomplete="off" placeholder="AIza…"><input id="mGemini" type="text" dir="ltr" aria-label="model"></div>
+          <div class="fr col"><label data-t="keyOpenai"></label><input id="kOpenai" type="password" dir="ltr" autocomplete="off" placeholder="sk-…"><input id="mOpenai" type="text" dir="ltr" aria-label="model"></div>
+        </details>
+
+        <details class="grp">
+          <summary><span class="k" data-t="gLearn"></span><i data-i="chev"></i></summary>
+          <div class="fr"><span data-t="autoLearn"></span><button class="sw" id="swLearn" role="switch" aria-checked="true"></button></div>
+          <div class="fr"><span data-t="memFirst"></span><button class="sw" id="swMem" role="switch" aria-checked="true"></button></div>
+          <p class="note" data-t="learnNote"></p>
+          <div id="memList"></div>
+        </details>
+
+        <details class="grp">
+          <summary><span class="k" data-t="gAcc"></span><i data-i="chev"></i></summary>
+          <p class="note" data-t="accNote"></p>
+          <div class="fr col"><label data-t="sbUrl"></label><input id="sbUrl" type="url" dir="ltr" placeholder="https://xxxx.supabase.co"></div>
+          <div class="fr col"><label data-t="sbKey"></label><input id="sbKey" type="password" dir="ltr" placeholder="anon public key"></div>
+          <div class="fr col"><label data-t="email"></label><input id="sbEmail" type="email" dir="ltr" autocomplete="username"></div>
+          <div class="fr col"><label data-t="password"></label><input id="sbPass" type="password" dir="ltr" autocomplete="current-password"></div>
+          <div class="fr btns">
+            <button class="btn" id="bIn" data-t="signIn"></button>
+            <button class="btn soft" id="bUp" data-t="signUp"></button>
+          </div>
+          <div class="fr btns">
+            <button class="btn soft" id="bSync" data-t="syncNow"></button>
+            <button class="btn danger" id="bOut" data-t="signOut"></button>
+          </div>
+          <p class="note" id="accStatus"></p>
+        </details>
+
+        <details class="grp">
+          <summary><span class="k" data-t="gNotif"></span><i data-i="chev"></i></summary>
+          <div class="fr btns">
+            <button class="btn soft" id="bPerm" data-t="allowNotif"></button>
+            <button class="btn soft" id="bTest" data-t="testNotif"></button>
+          </div>
+        </details>
+        <div class="foot" data-t="offlineNote"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="nav">
+    <button data-v="chat" class="on"><span class="ic"><i data-i="chat"></i></span><span data-t="chat"></span></button>
+    <button data-v="notes"><span class="ic"><i data-i="note"></i></span><span data-t="notes"></span></button>
+    <button data-v="rem"><span class="ic"><i data-i="bell"></i></span><span data-t="rem"></span></button>
+    <button data-v="chars"><span class="ic"><i data-i="people"></i></span><span data-t="chars"></span></button>
+    <button data-v="set"><span class="ic"><i data-i="gear"></i></span><span data-t="set"></span></button>
+  </nav>
+</div>
+<div id="toast" role="status"></div>
+<script src="vendor/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
