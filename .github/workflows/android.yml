@@ -1,0 +1,58 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Generate app icons
+        run: >
+          npx capacitor-assets generate --android
+          --iconBackgroundColor '#14213D' --iconBackgroundColorDark '#14213D'
+          --splashBackgroundColor '#EDF0F5' --splashBackgroundColorDark '#EDF0F5'
+
+      - name: Sync web files and plugins
+        run: npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assistant-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk assistant.apk
+          gh release delete latest --yes --cleanup-tag --repo "${{ github.repository }}" || true
+          gh release create latest assistant.apk --repo "${{ github.repository }}" \
+            --title "Latest build" --notes "Build number ${{ github.run_number }}"
